@@ -135,6 +135,14 @@
 # Rumble strength, 0 to 100.
 # pad_rumble_strength = 100
 
+# Phones as controllers: the game serves a pad page on your network, and each phone that opens
+# http://<this computer's address>:<phonepad_port>/ becomes the next free player, P1 included.
+# The address is printed in the log at startup. 0 turns the server off.
+# phonepad = 1
+# phonepad_port = 8099
+# 0 hides the join QR code the menus show in the bottom-right corner.
+# phonepad_qr = 1
+
 [paths]
 # Where the game data is: either the `files` folder of an extracted disc, or a disc image.
 # data = C:/games/strikers/files

@@ -27,6 +27,13 @@ add_executable(online_panel_test
 target_include_directories(online_panel_test PRIVATE ../include ../src/platform/online)
 add_test(NAME online_panel COMMAND online_panel_test)
 
+# Phones as controllers: handshake, frames, line protocol and port table, with no sockets.
+add_executable(phonepad_test
+    phonepad_test.cpp
+    ../src/platform/phonepad/core.cpp
+    ../src/platform/phonepad/qr.cpp)
+add_test(NAME phonepad COMMAND phonepad_test)
+
 # The online session without the game: its wire format, then two machines over a simulated network.
 set(ONLINE_WIRE_SOURCES
     ../src/platform/online/desc.cpp

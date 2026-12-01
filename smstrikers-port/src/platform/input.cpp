@@ -29,9 +29,25 @@ extern "C" void PortInputNoteKey(int scancode) { (void)scancode; }
 #include "port/overlay.h"
 #include "port/online.h"
 #include "port/online_panel.h"
+#include "port/phonepad.h"
 
 namespace
 {
+
+// Port 0's virtual status, unless a phone holds port 0: then the phone's state is the one the game
+// reads (src/platform/phonepad.cpp), and the keyboard's synthetic input, recordings and the debug
+// menu's presses must neither overwrite nor clear it.
+void set_port0(const PADStatus* status)
+{
+    if (!PortPhonepadOwnsPort(0))
+        PADSetVirtualStatus(0, status);
+}
+
+void clear_port0()
+{
+    if (!PortPhonepadOwnsPort(0))
+        PADClearVirtualStatus(0);
+}
 
 // Reading the [input] section.
 
@@ -975,7 +991,7 @@ bool replay_pad(unsigned long frame)
     if (frame < s_replay[0].frame)
         return false;
 
-    PADSetVirtualStatus(0, &s_replay[s_replayCursor].status);
+    set_port0(&s_replay[s_replayCursor].status);
     return true;
 }
 
@@ -1031,7 +1047,10 @@ void record_pad(unsigned long frame)
 
 }   // namespace
 
-extern "C" void PortUpdateSyntheticInput(unsigned long frame)
+namespace
+{
+
+void update_synthetic_input(unsigned long frame)
 {
     s_currentFrame = frame;
 
@@ -1088,7 +1107,7 @@ extern "C" void PortUpdateSyntheticInput(unsigned long frame)
     if (held == 0 && lx == 0 && ly == 0 && rx == 0 && ry == 0 && tl == 0 && tr == 0 &&
         !menuHasKeyboard)
     {
-        PADClearVirtualStatus(0);
+        clear_port0();
         return;
     }
 
@@ -1102,7 +1121,16 @@ extern "C" void PortUpdateSyntheticInput(unsigned long frame)
     status.triggerLeft = (u8)tl;
     status.triggerRight = (u8)tr;
     status.err = PAD_ERR_NONE;
-    PADSetVirtualStatus(0, &status);
+    set_port0(&status);
+}
+
+}   // namespace
+
+extern "C" void PortUpdateSyntheticInput(unsigned long frame)
+{
+    update_synthetic_input(frame);
+    // After the synthetic input, so a phone's state is the last word on the ports it holds.
+    PortPhonepadFrame();
 }
 
 // The debug menu's handles on all of the above.
@@ -1153,7 +1181,7 @@ extern "C" int PortInputReplayStart(const char* path)
 extern "C" void PortInputReplayStop(void)
 {
     if (s_replayState == 1)
-        PADClearVirtualStatus(0);
+        clear_port0();
     s_replayState = -1;
     s_replayCount = 0;
     s_replayCursor = 0;
