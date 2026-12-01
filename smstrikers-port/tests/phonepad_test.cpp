@@ -7,6 +7,7 @@
 #include <string>
 
 #include "../src/platform/phonepad/core.h"
+#include "../src/platform/phonepad/qr.h"
 
 using namespace phonepad;
 
@@ -189,12 +190,57 @@ static void test_table()
     check(!tab.Apply(77, msg("kick 0"), 312, &kicked), "no hello, no kick");
 }
 
+static void test_qr()
+{
+    // Project Nayuki's reference encoder, version 3-M with automatic mask, gives these modules.
+    static const char* kExpected[kQrSize] = {
+        "#######..####.#..#.##.#######",
+        "#.....#.#.##.#...#.#..#.....#",
+        "#.###.#...#.#..#....#.#.###.#",
+        "#.###.#..#..##..#..##.#.###.#",
+        "#.###.#.#.#..#..##.##.#.###.#",
+        "#.....#..####.####.#..#.....#",
+        "#######.#.#.#.#.#.#.#.#######",
+        ".........##....#.###.........",
+        "#.#.#.#....##...####....#..#.",
+        ".#####.#...#.#.##.....##.#..#",
+        ".#.#..#.#.#.#.####..#####.###",
+        "...#......#.###.###..###.#.#.",
+        "###...##..###.##..##..##.#.##",
+        ".###.#.....##.##......##.##.#",
+        "..#.####..####...#..#......##",
+        "#.#.##.#.......#...#.#..##.#.",
+        "##..#.##.#.##...#.....#....##",
+        ".#..##...##..#.###...###..#.#",
+        "#.###.##.##.#.###.#.##...#.##",
+        ".#...#..#..#.##.###..###.#.#.",
+        "#.#.#.#.....#.##..#.#####....",
+        "........#.#.#.##..#.#...#.###",
+        "#######...##.#...#.##.#.##.##",
+        "#.....#..####..#...##...##...",
+        "#.###.#.###.....#...######...",
+        "#.###.#..#.##..###.###..##...",
+        "#.###.#.#.##.####.##.#..###.#",
+        "#.....#...##....######...#.#.",
+        "#######.##..#.##..#.###..#.##",
+    };
+    static bool g[kQrSize][kQrSize];
+    check(QrEncode("http://192.168.1.20:8099/", -1, g), "qr encodes");
+    bool same = true;
+    for (int y = 0; y < kQrSize; y++)
+        for (int x = 0; x < kQrSize; x++)
+            same = same && g[y][x] == (kExpected[y][x] == '#');
+    check(same, "qr matches the reference");
+    check(!QrEncode(std::string(43, 'x').c_str(), -1, g), "qr too long");
+}
+
 int main()
 {
     test_handshake();
     test_frames();
     test_messages();
     test_table();
+    test_qr();
     printf("phonepad: %d checks passed\n", cases);
     return 0;
 }

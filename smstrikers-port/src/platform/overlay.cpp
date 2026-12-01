@@ -13,6 +13,7 @@
 #include "port/launch.h"
 #include "port/lockstep.h"
 #include "port/online_panel.h"
+#include "port/phonepad.h"
 #include "port/texture_packs.h"
 
 #include <cstdio>
@@ -26,6 +27,11 @@
 #include <aurora/gfx.h>
 #include <dolphin/pad.h>
 #include <SDL3/SDL.h>
+
+#include "phonepad/qr.h"
+
+class cGame;
+extern cGame* g_pGame;
 
 // Aurora's pool and texture accounting. Both are measurements of Aurora's own allocations that
 // nothing outside Aurora could otherwise see, the staging pools are 378 MiB of this process and are
@@ -1868,6 +1874,60 @@ void queue_scripted_commands(unsigned long frame)
 
 }   // namespace
 
+// Outside a match, while phones can join: a QR code of the join address in the bottom-right
+// corner. [input] phonepad_qr = 0 hides it.
+static void draw_phonepad_card()
+{
+    char url[64];
+    if (g_pGame != nullptr || !PortPhonepadUrl(url, sizeof url))
+        return;
+    static const char* s_off = std::getenv("STRIKERS_PHONEPAD_QR");
+    if (s_off != nullptr && (std::strcmp(s_off, "0") == 0 || std::strcmp(s_off, "off") == 0 ||
+                             std::strcmp(s_off, "false") == 0))
+        return;
+
+    static char s_url[64] = "";
+    static bool s_modules[phonepad::kQrSize][phonepad::kQrSize];
+    static bool s_ok = false;
+    if (std::strcmp(s_url, url) != 0)
+    {
+        copy_into(s_url, sizeof s_url, url);
+        s_ok = phonepad::QrEncode(url, -1, s_modules);
+    }
+    if (!s_ok)
+        return;
+
+    const ImGuiIO& io = ImGui::GetIO();
+    const float module = std::floor(std::fmax(3.0f, io.DisplaySize.y / 220.0f));
+    const float quiet = 2.0f * module;
+    const float side = phonepad::kQrSize * module + 2.0f * quiet;
+    ImGui::SetNextWindowPos(ImVec2(io.DisplaySize.x - 12.0f, io.DisplaySize.y - 12.0f),
+                            ImGuiCond_Always, ImVec2(1.0f, 1.0f));
+    ImGui::SetNextWindowBgAlpha(0.78f);
+    if (ImGui::Begin("##phonepad", nullptr,
+                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
+                         ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoFocusOnAppearing |
+                         ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings))
+    {
+        ImGui::TextUnformatted("Play with your phone");
+        const ImVec2 at = ImGui::GetCursorScreenPos();
+        ImDrawList* draw = ImGui::GetWindowDrawList();
+        draw->AddRectFilled(at, ImVec2(at.x + side, at.y + side), IM_COL32(255, 255, 255, 255));
+        for (int y = 0; y < phonepad::kQrSize; y++)
+            for (int x = 0; x < phonepad::kQrSize; x++)
+                if (s_modules[y][x])
+                {
+                    const float x0 = at.x + quiet + x * module, y0 = at.y + quiet + y * module;
+                    draw->AddRectFilled(ImVec2(x0, y0), ImVec2(x0 + module, y0 + module),
+                                        IM_COL32(0, 0, 0, 255));
+                }
+        ImGui::Dummy(ImVec2(side, side));
+        ImGui::TextUnformatted(url);
+        ImGui::Text("%d of 4 players on phones", PortPhonepadPlayers());
+    }
+    ImGui::End();
+}
+
 void PortOverlayDraw(void)
 {
     // Before the read, not after: STRIKERS_OVERLAY=menu is what opens the menu and this is where
@@ -1880,6 +1940,7 @@ void PortOverlayDraw(void)
     // and inside Aurora's frame, which is where shot has to ask for its readback.
     PortControlPoll();
     PortOnlinePanelDraw();
+    draw_phonepad_card();
     const bool menu = s_menuOpen;
     if (!menu && !s_enabled)
         return;
