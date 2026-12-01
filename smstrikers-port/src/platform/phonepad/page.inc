@@ -8,13 +8,13 @@ R"PHONEPAD(<!doctype html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#2e2670">
+<meta name="theme-color" content="#cfc4aa">
 <title>Strikers pad</title>
 <style>
 /* Layout: a canvas 390 units tall, as wide as the screen allows, scaled to fill it. Positions in
    the theme below are in those units, buttons anchored to the right edge. */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none;background:#2e2670}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none;background:#d6ccb4}
 #app{position:absolute;left:0;top:0;width:844px;height:390px;transform-origin:0 0}
 .screen{position:absolute;inset:0;overflow:hidden}
 .screen[hidden]{display:none}
@@ -45,42 +45,57 @@ html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;touch-ac
 .banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:18px 26px;border-radius:16px;background:rgba(0,0,0,.78);color:#fff;font:600 17px/1.4 system-ui,sans-serif;text-align:center;max-width:80%}
 .banner[hidden]{display:none}
 .banner button{margin-top:12px;padding:10px 26px;border-radius:12px;border:0;font:700 17px system-ui,sans-serif;background:#14a850;color:#fff}
-#rotate{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#2e2670;color:#fff;font:600 20px system-ui,sans-serif;text-align:center;padding:24px}
+#rotate{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#d6ccb4;color:#4a4238;font:600 20px system-ui,sans-serif;text-align:center;padding:24px}
 #rotate b{font-size:56px;display:block;transform:rotate(90deg)}
 @media (orientation:portrait){#rotate{display:flex}}
 video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 
-/* ---- Theme: 1, GameCube indigo ---- */
-:root{--p1:#e0383e;--p2:#2f6fe0;--p3:#f2c230;--p4:#36b04a}
-.screen{background:radial-gradient(ellipse at 30% 20%,#6a5fc4 0%,#4b3f9e 45%,#2e2670 100%);color:#efeaff;font-family:'Arial Rounded MT Bold','Helvetica Neue',Arial,sans-serif}
-.screen:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px);pointer-events:none}
-.topbar{background:linear-gradient(#3a3184,#2c2569);border-bottom:2px solid #1d1850}
-.brand{font-weight:900;letter-spacing:.3em;font-size:13px;color:#b8b0ff}
-.tab{background:#2a2366;border:1px solid #6d63c9}
-.start{background:#bdbdc6;color:#333;font-weight:700;border-radius:14px;box-shadow:inset 0 -2px #888}
-.base{background:radial-gradient(#3b3290,#2a2370);box-shadow:inset 0 4px 10px rgba(0,0,0,.5),0 0 0 3px #5a50b8}
-.gate{position:absolute;inset:22px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:#251e60}
-.knob{background:radial-gradient(circle at 40% 35%,#d9d9e3,#9898a6 70%,#77778a);box-shadow:0 6px 12px rgba(0,0,0,.45)}
-.knob:after{content:'';position:absolute;inset:14px;border-radius:50%;background:repeating-radial-gradient(#aaa 0 2px,#bbb 2px 5px)}
-.b{font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 6px 0 rgba(0,0,0,.28),inset 0 -6px 10px rgba(0,0,0,.2)}
-.b span{font-size:30px}
-.b.down{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 -2px 6px rgba(0,0,0,.2)}
-.a{width:150px;height:150px;right:120px;top:120px;background:radial-gradient(circle at 40% 30%,#4fe07c,#14a850 70%)}
-.a span{font-size:56px}
-.bb{width:96px;height:96px;right:280px;top:220px;background:radial-gradient(circle at 40% 30%,#ff6a6a,#d42a2a 70%)}
-.x{width:120px;height:70px;right:16px;top:120px;border-radius:40px 40px 40px 60px;background:radial-gradient(circle at 40% 30%,#e8e8ee,#a9a9b6);color:#444;text-shadow:none}
-.y{width:110px;height:64px;right:150px;top:48px;border-radius:40px 40px 60px 40px;background:radial-gradient(circle at 40% 30%,#e8e8ee,#a9a9b6);color:#444;text-shadow:none}
-.sh{width:150px;height:44px;top:-2px;border-radius:0 0 24px 24px;background:linear-gradient(#cfcfd8,#9d9dab);color:#333;text-shadow:none;flex-direction:row;gap:8px}
-.sh span{font-size:22px}
-.l{right:330px}.r{right:16px}
-.z{width:70px;height:40px;right:16px;top:62px;border-radius:12px;background:linear-gradient(#8c63e8,#5d34b8)}
-.z span{font-size:20px}
-.row{background:rgba(20,15,70,.55);border:1px solid #6d63c9;border-radius:14px}
-.row.me{box-shadow:0 0 0 2px #2f6fe0}
-.row.empty{border-style:dashed}
+/* ---- Theme: beige 90s pad with a vintage rainbow ---- */
+:root{--r1:#c8463c;--r2:#e07b39;--r3:#e3b23c;--r4:#3f9a8a;--r5:#3b6ea8;--r6:#6c3a8a;
+  --p1:var(--r1);--p2:var(--r5);--p3:var(--r3);--p4:var(--r4);
+  --rainbow:linear-gradient(var(--r1) 0 16.7%,var(--r2) 0 33.3%,var(--r3) 0 50%,var(--r4) 0 66.7%,var(--r5) 0 83.3%,var(--r6) 0)}
+.screen{background:linear-gradient(170deg,#ece4d2,#d6ccb4);color:#4a4238;font-family:Futura,'Trebuchet MS','Century Gothic',sans-serif}
+.topbar{background:#cfc4aa;box-shadow:inset 0 -1px #efe7d4}
+/* The rainbow band the case is wrapped in, under the top bar. */
+.screen:before{content:'';position:absolute;left:0;right:0;top:40px;height:21px;background:var(--rainbow);box-shadow:0 2px 0 rgba(0,0,0,.12);z-index:2}
+.stickzone,.btnzone{top:61px}
+.list{top:72px}
+.brand{font-style:italic;font-weight:800;color:var(--r6);letter-spacing:.04em;font-size:19px;display:flex;align-items:center;gap:8px}
+.brand:after{content:'';width:30px;height:12px;border-radius:2px;background:var(--rainbow)}
+.tab{background:#b9ae93;color:#3d362e;box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.start{background:#5b5348;color:#e9e1cf;box-shadow:inset 0 2px 3px rgba(0,0,0,.4);font-size:11px;letter-spacing:.15em}
+.stickzone{background:repeating-linear-gradient(0deg,transparent 0 8px,rgba(0,0,0,.035) 8px 10px)}
+.base{top:70px;background:#c6bba0;box-shadow:inset 0 6px 14px rgba(0,0,0,.35),0 1px 0 #f4eddc}
+.base:before{content:'';position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(from -90deg,var(--r1),var(--r2),var(--r3),var(--r4),var(--r5),var(--r6),var(--r1));-webkit-mask:radial-gradient(circle,transparent 84px,#000 85px);mask:radial-gradient(circle,transparent 84px,#000 85px)}
+.gate{position:absolute;inset:30px;border-radius:50%;border:2px dashed rgba(0,0,0,.15)}
+.knob{background:radial-gradient(circle at 45% 40%,#6e6559,#3f3830);box-shadow:0 5px 10px rgba(0,0,0,.35)}
+.knob:after{content:'';position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#857a6c,#4f463c)}
+.b{font-weight:800;color:#fbf6ec;box-shadow:inset 0 -5px 8px rgba(0,0,0,.25),0 0 0 6px #c6bba0,0 0 0 7px #b0a58a}
+.b span{font-size:28px}
+.b i{position:absolute;bottom:-25px;color:#6d6457;opacity:1;font-size:12px}
+.b.down{transform:none;filter:brightness(.8);box-shadow:inset 0 6px 12px rgba(0,0,0,.5),0 0 0 6px #c6bba0,0 0 0 7px #b0a58a}
+.a{width:140px;height:140px;right:40px;top:126px;background:radial-gradient(circle at 45% 35%,#8a55a8,var(--r6) 70%)}
+.a span{font-size:52px}
+.bb{width:110px;height:110px;right:200px;top:170px;background:radial-gradient(circle at 45% 35%,#5dbbaa,var(--r4) 70%)}
+.x{width:82px;height:82px;right:92px;top:26px;background:radial-gradient(circle at 45% 35%,#f0cb63,var(--r3) 70%);color:#5a4314}
+.y{width:82px;height:82px;right:200px;top:52px;background:radial-gradient(circle at 45% 35%,#ee9a5f,var(--r2) 70%)}
+.b.x i,.b.y i{display:none}
+.sh{width:120px;height:40px;top:-2px;border-radius:0 0 20px 20px;background:#9e937a;color:#f1ead9;box-shadow:inset 0 -4px 6px rgba(0,0,0,.25);flex-direction:row;gap:6px}
+.sh.down{box-shadow:inset 0 3px 6px rgba(0,0,0,.4)}
+.sh i{position:static;color:#f1ead9;font-size:10px}
+.sh span{font-size:18px}
+.l{right:340px}.r{right:184px}
+.z{width:56px;height:34px;right:16px;top:-2px;border-radius:0 0 14px 14px;background:#5b5348;color:#e9e1cf;box-shadow:none}
+.z.down{box-shadow:inset 0 3px 6px rgba(0,0,0,.5)}
+.z span{font-size:16px}
+.row{background:#e6dcc6;border-radius:6px;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 1px 0 #f6f0e2;border-left:8px solid #b0a58a}
+.row:nth-child(1){border-left-color:var(--p1)}.row:nth-child(2){border-left-color:var(--p2)}.row:nth-child(3){border-left-color:var(--p3)}.row:nth-child(4){border-left-color:var(--p4)}
+.row.me{outline:3px solid var(--r6)}
 .row.empty .pn,.row.empty .who{opacity:.55}
-.st.ok{background:#14a850}.st.idle{background:#e0a020;color:#222}.st.free{background:#555}
-.mini{background:#bdbdc6;color:#333;font-weight:700}.mini.kick{background:#d42a2a;color:#fff}
+.st.ok{background:var(--r4);color:#fff}.st.idle{background:var(--r3)}.st.free{background:#b0a58a;color:#fff}
+.mini{background:var(--r6);color:#fff;font-weight:700;border-radius:18px}.mini.kick{background:var(--r1)}
+.banner{background:rgba(74,66,56,.92)}
+.banner button{background:var(--r6)}
 /* ---- end of theme ---- */
 </style>
 </head>
@@ -89,7 +104,7 @@ video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
   <section class="screen play" id="play">
     <div class="topbar">
       <div class="me"><span class="dot" id="mydot"></span><b id="myport">--</b><span class="nm" id="myname"></span></div>
-      <div class="brand">STRIKERS</div>
+      <div class="brand">Strikers</div>
       <div class="tabs"><span class="tab" id="toplayers">Players</span><span class="start" data-btn="4096">START</span></div>
     </div>
     <div class="stickzone" id="zone">
@@ -123,7 +138,8 @@ video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 {
 'use strict';
 const PORTS = 4, DEAD = 0.12, MAXR = 62, KEEPALIVE_MS = 1000, SERVER_SILENT_MS = 4000;
-const app = document.getElementById('app');
+const app = docum)PHONEPAD"
+R"PHONEPAD(ent.getElementById('app');
 const $ = id => document.getElementById(id);
 
 // ---- Fit the canvas to the screen ---------------------------------------------------------------
@@ -150,8 +166,7 @@ $('play').addEventListener('touchstart', stop, { passive: false });
 document.addEventListener('wheel', e => { if (e.ctrlKey) stop(e); }, { passive: false });
 
 // ---- Keep the screen on -------------------------------------------------------------------------
-// The Wake Lock API needs a secure)PHONEPAD"
-R"PHONEPAD( context, which a plain http:// LAN page is not, so a muted
+// The Wake Lock API needs a secure context, which a plain http:// LAN page is not, so a muted
 // looping video does the job there.
 let wakeLock = null;
 async function keepAwake() {
